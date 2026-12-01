@@ -304,7 +304,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "languages-github-actions"
-version = "0.0.0"
+version = "2.0.1"
 dependencies = [
  "chrono",
  "clap",
