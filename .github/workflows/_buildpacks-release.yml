@@ -246,10 +246,10 @@ jobs:
           tar --extract --preserve-permissions --file compiled-buildpacks.tar --directory "${PACKAGE_DIR}"
 
       - name: Install Pack CLI
-        uses: buildpacks/github-actions/setup-pack@0f33674a6e9aaddbdce74e58983bc1812871453e # v6.2.4
+        uses: buildpacks/github-actions/setup-pack@3d42c111a89b2059e8983a62f5c8203d02fe172e # v6.3.0
 
       - name: Install Crane
-        uses: buildpacks/github-actions/setup-tools@0f33674a6e9aaddbdce74e58983bc1812871453e # v6.2.4
+        uses: buildpacks/github-actions/setup-tools@3d42c111a89b2059e8983a62f5c8203d02fe172e # v6.3.0
 
       - name: Login to Docker Hub
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -367,7 +367,7 @@ jobs:
           tar --extract --preserve-permissions --file compiled-buildpacks.tar --directory "${PACKAGE_DIR}"
 
       - name: Install Pack CLI
-        uses: buildpacks/github-actions/setup-pack@0f33674a6e9aaddbdce74e58983bc1812871453e # v6.2.4
+        uses: buildpacks/github-actions/setup-pack@3d42c111a89b2059e8983a62f5c8203d02fe172e # v6.3.0
 
       - name: Generate CNB files
         run: |
@@ -395,7 +395,7 @@ jobs:
 
       - name: Create GitHub Release
         if: inputs.dry_run == false && steps.check.outputs.already_published_to_github == 'false'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           token: ${{ steps.generate-token.outputs.token }}
           tag_name: v${{ needs.compile.outputs.version }}
@@ -413,7 +413,7 @@ jobs:
         include: ${{ fromJSON(needs.compile.outputs.buildpacks) }}
     steps:
       - name: Install crane
-        uses: buildpacks/github-actions/setup-tools@0f33674a6e9aaddbdce74e58983bc1812871453e # v6.2.4
+        uses: buildpacks/github-actions/setup-tools@3d42c111a89b2059e8983a62f5c8203d02fe172e # v6.3.0
 
       - name: Check if version is already in the registry
         id: check
@@ -472,7 +472,7 @@ jobs:
           token: ${{ steps.generate-token.outputs.token }}
 
       - name: Install crane
-        uses: buildpacks/github-actions/setup-tools@0f33674a6e9aaddbdce74e58983bc1812871453e # v6.2.4
+        uses: buildpacks/github-actions/setup-tools@3d42c111a89b2059e8983a62f5c8203d02fe172e # v6.3.0
 
       - name: Install Languages CLI
         uses: heroku/languages-github-actions/.github/actions/install-languages-cli@main
@@ -493,7 +493,7 @@ jobs:
       # PR is later marked ready.
       - name: Create Pull Request
         id: pr
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77 # v8.1.5
         with:
           token: ${{ steps.generate-token.outputs.token }}
           title: Update ${{ github.repository }} to v${{ needs.compile.outputs.version }}
